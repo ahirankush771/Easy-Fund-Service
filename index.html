@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#111827">
   <title>Easy Fund Service | Admission Fee</title>
   <style>
-    :root { color-scheme: light; --bg:#ffffff; --card:#102d52; --muted:#c0ccdc; --line:#354963; --gold:#ffd166; --green:#53e0a1; --blue:#78b7ff; }
+    :root { color-scheme: light; --bg:#ffffff; --card:#051e3e; --muted:#c0ccdc; --line:#354963; --gold:#ffd166; --green:#53e0a1; --blue:#78b7ff; }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; padding:36px 16px; display:grid; place-items:center; background:#123a73; color:#111827; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
    .subtitle {
-    background: linear-gradient(to right, rgb(1, 141, 10), rgb(52, 247, 14));
-    color: white;
+    background: linear-gradient(to right, rgb(0, 255, 17), rgb(42, 252, 0));
+    color: rgb(0, 0, 0);
     padding: 10px;
-    border: 2px solid rgb(247, 255, 3);
+    border: 2px solid rgb(4, 11, 45);
     border-radius: 10px;
     text-align: center;
     font-size: 25px;
@@ -47,7 +47,7 @@
     .amount-option strong { display:block;font-size:19px;letter-spacing:.2px; }
     .amount-option span { color:#000;font-size:12px; }
     .disclaimer { margin:15px 0 0;padding:12px;border:1px solid #40536d;border-radius:11px;background:#0b1727;color:#d1dbe8;font-size:11px;line-height:1.55; }
-    .back { margin:0 0 14px;padding:0;background:transparent;color:#f5c66f;font-size:13px; }
+    .back { margin:0 0 14px;padding:0;background:transparent;color:#ff0004;font: size 17px; }
     .app-list { display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 0; }
     .app-chip { padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:#0b1526;color:#dbe7f6;font-size:11px;font-weight:700; }
     .amount { text-align:center; padding:6px 0 18px; border-bottom:1px solid var(--line); }
@@ -64,7 +64,7 @@
     #qrcode { width:206px;height:206px;display:grid;place-items:center; }
     #qrcode img,#qrcode canvas { max-width:100%;max-height:100%; }
     .qr-note { text-align:center;color:var(--muted);font-size:12px;margin:0 0 15px; }
-    .paybtn { display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#173f73,#0b2347);color:#fff;font-weight:850;padding:14px;border:1px solid #78b7ff;border-radius:13px;box-shadow:0 10px 24px #0b234760;transition:filter .18s ease,transform .18s ease; }
+    .paybtn { display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#00ff55,#22ff00);color:#000000;font-weight:850;padding:14px;border:1px solid #78b7ff;border-radius:13px;box-shadow:0 10px 24px #0b234760;transition:filter .18s ease,transform .18s ease; }
     .paybtn:hover { filter:brightness(1.08);transform:translateY(-1px); }
     .divider { display:flex;align-items:center;gap:10px;color:#8292a8;font-size:11px;margin:20px 0; }
     .divider:before,.divider:after { content:"";height:1px;background:var(--line);flex:1; }
@@ -125,7 +125,7 @@
     </section>
 
     <section class="card" id="paymentCard" aria-label="UPI payment" hidden>
-      <button class="back" id="backBtn" type="button">← Choose another amount</button>
+      <button class="back" id="backBtn" type="button">🔙 Go back</button>
       <div class="amount">
         <small>Amount to pay</small>
         <strong id="amountValue">₹300.00</strong>
@@ -137,13 +137,13 @@
       </div>
 
       <div class="upi">
-        <div><small>UPI ID</small><span id="upiId">kumarcybercell@fam</span></div>
+        <div><small>UPI ID</small><span id="upiId">ahirankush771-2@okaxis</span></div>
         <button class="copy" type="button" id="copyBtn">Copy</button>
       </div>
 
       <div class="qrbox"><div id="qrcode" aria-label="UPI QR code"></div></div>
       <p class="qr-note" id="appLaunchNote" role="status" aria-live="polite">Scan with a UPI app, or continue to your installed UPI app</p>
-      <a class="paybtn" id="payBtn" href="#">Continue to UPI app · Pay ₹300</a>
+      <a class="paybtn" id="payBtn" href="#">👉Continue with UPI apps · Pay ₹300</a>
       <div class="app-list" aria-label="Compatible UPI apps">
         <span class="app-chip">Google Pay</span>
         <span class="app-chip">PhonePe</span>
@@ -170,7 +170,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
-    const upiId = "kumarcybercell@fam";
+    const upiId = "ahirankush771-2@okaxis";
     const payeeName = "Easy Fund Service";
     let amount = "300.00";
     const transactionNote = "Return money";
