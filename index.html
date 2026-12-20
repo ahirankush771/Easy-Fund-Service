@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Easy Fund Service | Admission Fee</title>
+  <style>
+    :root { color-scheme: light; --bg:#ffffff; --card:#102d52; --muted:#c0ccdc; --line:#354963; --gold:#ffd166; --green:#53e0a1; --blue:#78b7ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:36px 16px; display:grid; place-items:center; background:#123a73; color:#111827; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+   .subtitle {
+    background: linear-gradient(to right, rgb(1, 141, 10), rgb(52, 247, 14));
+    color: white;
+    padding: 10px;
+    border: 2px solid rgb(247, 255, 3);
+    border-radius: 10px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    font-family: 'Arial';
+}.highlights {
+    background: linear-gradient(to right, rgb(14, 163, 71), rgb(17, 17, 173));
+    color: rgb(26, 6, 6);
+    padding: 3px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: 'Arial';}
+    .wrap { width:min(100%,470px); margin:10px; padding:12px; border:2px solid #78b7ff; border-radius:28px; background:linear-gradient(145deg,#bfeaff 0%,#78b7ff 50%,#3978df 100%); box-shadow:0 18px 45px #3978df35; }
+    .brand { text-align:center; margin-bottom:22px; }
+    .logo { width:58px;height:58px;display:grid;place-items:center;margin:0 auto 12px;border:1px solid #ffffff25;border-radius:19px;background:linear-gradient(145deg,#76b5ff,#3978df);color:#fff;font-weight:900;font-size:20px;letter-spacing:-1px;box-shadow:0 10px 28px #3978df40; }
+    .brand h1 { margin:0;font-size:24px;letter-spacing:.1px; }
+    .brand p { margin:7px 0 0;color:#475569;font-size:13px; }
+    .card { color:#fff;background:linear-gradient(150deg,#163b67,#0c2340); border:1px solid #254b76; border-left:3px solid #78b7ff; border-right:3px solid #78b7ff; border-radius:22px; padding:22px; box-shadow:0 24px 55px #102d5228; }
+    .amount-page { color:#fff;background:linear-gradient(150deg,#163b67,#0c2340 72%); border:1px solid #254b76; border-left:3px solid #78b7ff; border-right:3px solid #78b7ff; border-radius:24px; padding:25px; box-shadow:0 28px 60px #102d522b; }
+    .amount-page h2 { margin:0 0 7px;font-size:21px;letter-spacing:.1px; }
+    .amount-page > p { margin:0 0 18px;color:#d0d9e6;font-size:13px;line-height:1.55; }
+    .amount-options { display:grid;gap:11px; }
+    .amount-option { position:relative;width:100%;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 14px 20px;border:1px solid #bae6fd;border-left:5px solid #38bdf8;border-radius:14px;background:linear-gradient(105deg,#38bdf8,#0284c7);color:#000;text-align:left;box-shadow:0 5px 14px #0369a140;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease; }
+    .amount-option:nth-child(4n+2) { border-left-color:#38bdf8; }
+    .amount-option:nth-child(4n+3) { border-left-color:#38bdf8; }
+    .amount-option:nth-child(4n+4) { border-left-color:#38bdf8; }
+    .amount-option:hover { border-color:#bae6fd;background:linear-gradient(105deg,#7dd3fc,#0ea5e9);box-shadow:0 9px 22px #0369a150;transform:translateY(-2px); }
+    .amount-option:focus-visible { outline:3px solid #fff;outline-offset:3px; }
+    .amount-option strong { display:block;font-size:19px;letter-spacing:.2px; }
+    .amount-option span { color:#000;font-size:12px; }
+    .disclaimer { margin:15px 0 0;padding:12px;border:1px solid #40536d;border-radius:11px;background:#0b1727;color:#d1dbe8;font-size:11px;line-height:1.55; }
+    .back { margin:0 0 14px;padding:0;background:transparent;color:#f5c66f;font-size:13px; }
+    .app-list { display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 0; }
+    .app-chip { padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:#0b1526;color:#dbe7f6;font-size:11px;font-weight:700; }
+    .amount { text-align:center; padding:6px 0 18px; border-bottom:1px solid var(--line); }
+    .amount small { color:var(--muted);font-size:12px; }
+    .amount strong { display:block;margin-top:5px;font-size:38px;letter-spacing:-1px; }
+    .receiver { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0; }
+    .receiver small,.upi small { display:block;color:var(--muted);font-size:11px;margin-bottom:4px; }
+    .receiver b { font-size:14px; }
+    .upi { background:#0b1526;border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px; }
+    .upi span { font-size:13px;overflow-wrap:anywhere; }
+    button { border:0;cursor:pointer;font:inherit; }
+    .copy { background:#31547c;color:#fff;padding:9px 12px;border:1px solid #6b95c1;border-radius:9px;font-size:12px;font-weight:750;white-space:nowrap; }
+    .qrbox { background:#fff;border-radius:16px;width:230px;height:230px;margin:18px auto 12px;padding:12px;display:grid;place-items:center; }
+    #qrcode { width:206px;height:206px;display:grid;place-items:center; }
+    #qrcode img,#qrcode canvas { max-width:100%;max-height:100%; }
+    .qr-note { text-align:center;color:var(--muted);font-size:12px;margin:0 0 15px; }
+    .paybtn { display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#173f73,#0b2347);color:#fff;font-weight:850;padding:14px;border:1px solid #78b7ff;border-radius:13px;box-shadow:0 10px 24px #0b234760;transition:filter .18s ease,transform .18s ease; }
+    .paybtn:hover { filter:brightness(1.08);transform:translateY(-1px); }
+    .divider { display:flex;align-items:center;gap:10px;color:#8292a8;font-size:11px;margin:20px 0; }
+    .divider:before,.divider:after { content:"";height:1px;background:var(--line);flex:1; }
+    label { display:block;font-size:13px;font-weight:700;margin:0 0 8px; }
+    input { width:100%;padding:14px;border-radius:11px;border:1px solid #34445d;background:#0b1526;color:#fff;font-size:15px;outline:none; }
+    input:focus { border-color:var(--gold);box-shadow:0 0 0 3px #f5bd5520; }
+    .hint { color:var(--muted);font-size:11px;line-height:1.5;margin:7px 0 14px; }
+    .submit { width:100%;padding:14px;border:1px solid #8af0c1;border-radius:11px;background:linear-gradient(135deg,#62edb0,#2ec987);color:#052718;font-weight:900;box-shadow:0 8px 20px #2ec98730; }
+    .submit:hover:not(:disabled) { filter:brightness(1.08);transform:translateY(-1px); }
+    .submit:disabled { opacity:.55;cursor:not-allowed; }
+    .notice { display:none;margin-top:14px;padding:13px;border-radius:11px;background:#12372d;border:1px solid #328a67;color:#d0ffe9;font-size:13px;line-height:1.5; }
+    .notice.show { display:block; }
+    .warning { margin:15px 2px 0;color:#374151;font-size:11px;line-height:1.55;text-align:center; }
+    .footer { text-align:center;color:#475569;font-size:11px;margin-top:15px; }
+    @media(max-width:380px){.card{padding:17px}.qrbox{width:214px;height:214px}#qrcode{width:190px;height:190px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <div class="logo" aria-label="Easy Fund Service logo">EFS</div>
+      <h1 class="subtitle">Easy Fund Service</h1>
+      <h3>Online Money Earning get 2x</h3>
+      <h4>Convert your earnings into real cash</h4>
+            <p>Secure return payment</p>
+    </header>
+
+    <section class="amount-page" id="amountPage" aria-label="Choose payment amount">
+      <h2>Select return amount 💵</h2>
+      <p>Choose the applicable return amount to continue.</p>
+      <p>Get rewarded for every return!</p>
+      <p>Assure a secure and seamless return process.</p>
+      <p class="highlights">50k + current users</p>
+      <div class="amount-options">
+        <button class="amount-option" type="button" data-amount="200">
+          <strong>₹200</strong><span style="color:rgb(255, 227, 11); font-size: 15px; text-decoration: burlywood;" >Return money 400 💰&nbsp; · &nbsp;Continue →</span>
+        </button>
+        <button class="amount-option" type="button" data-amount="1000">
+          <strong>₹1,000</strong><span style="color:rgb(255, 227, 11); font-size: 15px; text-decoration: burlywood; font-weight: normal;" >Return money 2,000 💰&nbsp; · &nbsp;Continue →</span>
+        </button>
+        <button class="amount-option" type="button" data-amount="1500">
+          <strong>₹1,500</strong><span style="color:rgb(255, 227, 11); font-size: 15px; text-decoration: burlywood; font-weight: normal;" >Return money 3,000     💰&nbsp; · &nbsp;Continue →</span>
+        </button>
+        <button class="amount-option" type="button" data-amount="2000">
+          <strong>₹2,000</strong><span style="color:rgb(255, 227, 11); font-size: 15px; text-decoration: burlywood; font-weight: normal;" >Return money 4,000   💰&nbsp; · &nbsp;Continue →</span>
+        </button>
+        <button class="amount-option" type="button" data-amount="3000">
+          <strong>₹3,000</strong><span style="color:rgb(255, 227, 11  ); font-size: 15px; text-decoration: burlywood; font-weight: normal;"      >Return money 6,000 💰&nbsp; · &nbsp;Continue →</span>
+        </button>
+        <button class="amount-option" type="button" data-amount="10000">
+          <strong>₹10,000</strong><span style="color:rgb(255, 227, 11); font-size: 14px; text-decoration: burlywood; font-weight: normal;" >Return money 20,000 💰&nbsp; · &nbsp;Continue →</span>
+        </button>
+        <button class="amount-option" type="button" data-amount="50000">
+          <strong>₹50,000</strong><span style="color:rgb(255, 227, 11); font-size: 14px; text-decoration: rgb(137, 82, 10); font-weight: normal;" >Return money 1,00,000💰&nbsp; · &nbsp;Continue →</span>
+        </button>
+      </div>
+      <p class="disclaimer">Return money payment only. Confirm the selected amount and “Easy Fund Service” payee in your UPI app before approving.</p>
+    </section>
+
+    <section class="card" id="paymentCard" aria-label="UPI payment" hidden>
+      <button class="back" id="backBtn" type="button">← Choose another amount</button>
+      <div class="amount">
+        <small>Amount to pay</small>
+        <strong id="amountValue">₹300.00</strong>
+      </div>
+
+      <div class="receiver">
+        <div><small>Pay to</small><b>Easy Fund Service</b></div>
+        <span aria-hidden="true">🇮🇳</span>
+      </div>
+
+      <div class="upi">
+        <div><small>UPI ID</small><span id="upiId">kumarcybercell@fam</span></div>
+        <button class="copy" type="button" id="copyBtn">Copy</button>
+      </div>
+
+      <div class="qrbox"><div id="qrcode" aria-label="UPI QR code"></div></div>
+      <p class="qr-note" id="appLaunchNote" role="status" aria-live="polite">Scan with a UPI app, or continue to your installed UPI app</p>
+      <a class="paybtn" id="payBtn" href="#">Continue to UPI app · Pay ₹300</a>
+      <div class="app-list" aria-label="Compatible UPI apps">
+        <span class="app-chip">Google Pay</span>
+        <span class="app-chip">PhonePe</span>
+        <span class="app-chip">Paytm</span>
+        <span class="app-chip">Other UPI apps</span>
+      </div>
+
+      <div class="divider">AFTER MAKING PAYMENT</div>
+
+      <form id="utrForm">
+        <label for="utr">Enter UTR / Transaction Reference ID</label>
+        <input id="utr" name="utr" type="text" minlength="6" maxlength="30"
+               placeholder="Enter your UTR number" autocomplete="off" required>
+        <p class="hint">Enter the reference number shown in your UPI app after completing the payment.</p>
+        <button class="submit" type="submit">Submit UTR</button>
+      </form>
+
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+    </section>
+
+    <p class="warning">Submitting a UTR does not confirm payment. Your payment must be checked against the receiver's bank/UPI statement before an order is marked as paid.</p>
+    <p class="footer">Easy Fund Service · Return payments</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const upiId = "kumarcybercell@fam";
+    const payeeName = "Easy Fund Service";
+    let amount = "300.00";
+    const transactionNote = "Return money";
+    const amountPage = document.getElementById("amountPage");
+    const paymentCard = document.getElementById("paymentCard");
+    const qrContainer = document.getElementById("qrcode");
+
+    function showPayment(selectedAmount) {
+      amount = Number(selectedAmount).toFixed(2);
+      const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(transactionNote)}`;
+      document.getElementById("amountValue").textContent = `₹${Number(amount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
+      document.getElementById("payBtn").href = upiUri;
+      document.getElementById("payBtn").textContent = `Continue to UPI app · Pay ₹${Number(amount).toLocaleString("en-IN")}`;
+      qrContainer.replaceChildren();
+
+      if (window.QRCode) {
+        new QRCode(qrContainer, {
+          text: upiUri, width: 206, height: 206,
+          colorDark: "#111827", colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        qrContainer.innerHTML =
+          '<span style="color:#111827;text-align:center;font-size:12px">QR library could not load.<br>Use the UPI ID above.</span>';
+      }
+
+      amountPage.hidden = true;
+      paymentCard.hidden = false;
+      paymentCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll(".amount-option").forEach((button) => {
+      button.addEventListener("click", () => showPayment(button.dataset.amount));
+    });
+
+    document.getElementById("payBtn").addEventListener("click", (event) => {
+      event.preventDefault();
+      const payLink = event.currentTarget.href;
+      document.getElementById("appLaunchNote").textContent =
+        "Opening your UPI app… If it does not open, scan the QR code or copy the UPI ID.";
+      window.location.assign(payLink);
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      paymentCard.hidden = true;
+      amountPage.hidden = false;
+      amountPage.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyBtn");
+      try {
+        await navigator.clipboard.writeText(upiId);
+        btn.textContent = "Copied!";
+      } catch {
+        btn.textContent = "Copy unavailable";
+      }
+      setTimeout(() => btn.textContent = "Copy", 1800);
+    });
+
+    document.getElementById("utrForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const utr = document.getElementById("utr").value.trim();
+      const notice = document.getElementById("notice");
+      if (!/^[a-zA-Z0-9-]{6,30}$/.test(utr)) {
+        notice.textContent = "Please enter a valid UTR/reference ID (6–30 letters or numbers).";
+        notice.classList.add("show");
+        return;
+      }
+      notice.textContent = `UTR ${utr} has been entered. This demo page does not send or save it. Payment is NOT verified yet; connect a secure backend/admin review system before using this page for real orders.`;
+      notice.classList.add("show");
+      document.getElementById("utr").value = "";
+    });
+  </script>
+</body>
+</html>
